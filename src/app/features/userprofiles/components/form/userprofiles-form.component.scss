@@ -1,0 +1,13 @@
+mat-form-field {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.name-row {
+  display: flex;
+  gap: 16px;
+
+  .half-width {
+    flex: 1;
+  }
+}

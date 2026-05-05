@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Note Detail</h1>
+    <div>
+      <button mat-button (click)="back()"><mat-icon>arrow_back</mat-icon> Back</button>
+      <button mat-raised-button color="accent" (click)="edit()" *ngIf="note">
+        <mat-icon>edit</mat-icon> Edit
+      </button>
+    </div>
+  </div>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <mat-card *ngIf="!loading && note">
+    <mat-card-header>
+      <mat-card-title>{{ note!.title }}</mat-card-title>
+      <mat-card-subtitle>
+        Category: {{ note!.categoryId }} &nbsp;|&nbsp; User: {{ note!.userId }}
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="note-content" *ngIf="note!.content">
+        <p>{{ note!.content }}</p>
+      </div>
+      <div class="note-content empty-content" *ngIf="!note!.content">
+        <em>No content.</em>
+      </div>
+      <div class="meta-row">
+        <span>Created: {{ note!.createdOn | date:'medium' }}</span>
+        <span *ngIf="note!.updatedOn">Updated: {{ note!.updatedOn | date:'medium' }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

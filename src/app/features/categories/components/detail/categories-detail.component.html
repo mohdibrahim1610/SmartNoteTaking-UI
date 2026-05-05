@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Category Detail</h1>
+    <div>
+      <button mat-button (click)="back()"><mat-icon>arrow_back</mat-icon> Back</button>
+      <button mat-raised-button color="accent" (click)="edit()" *ngIf="category">
+        <mat-icon>edit</mat-icon> Edit
+      </button>
+    </div>
+  </div>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <mat-card *ngIf="!loading && category">
+    <mat-card-content>
+      <table class="detail-table">
+        <tr>
+          <th>ID</th>
+          <td>{{ category!.id }}</td>
+        </tr>
+        <tr>
+          <th>Name</th>
+          <td>{{ category!.name }}</td>
+        </tr>
+        <tr>
+          <th>User ID</th>
+          <td>{{ category!.userId }}</td>
+        </tr>
+        <tr>
+          <th>Created On</th>
+          <td>{{ category!.createdOn | date:'medium' }}</td>
+        </tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>

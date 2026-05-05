@@ -1,0 +1,52 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Profile Detail</h1>
+    <div>
+      <button mat-button (click)="back()"><mat-icon>arrow_back</mat-icon> Back</button>
+      <button mat-raised-button color="accent" (click)="edit()" *ngIf="profile">
+        <mat-icon>edit</mat-icon> Edit
+      </button>
+    </div>
+  </div>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <mat-card *ngIf="!loading && profile">
+    <mat-card-content>
+      <div class="avatar-row" *ngIf="profile!.profileImageUrl">
+        <img [src]="profile!.profileImageUrl" alt="Profile image" class="avatar">
+      </div>
+
+      <table class="detail-table">
+        <tr>
+          <th>User ID</th>
+          <td>{{ profile!.userId }}</td>
+        </tr>
+        <tr>
+          <th>Display Name</th>
+          <td>{{ profile!.displayName }}</td>
+        </tr>
+        <tr>
+          <th>First Name</th>
+          <td>{{ profile!.firstName }}</td>
+        </tr>
+        <tr>
+          <th>Last Name</th>
+          <td>{{ profile!.lastName }}</td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td>{{ profile!.email }}</td>
+        </tr>
+        <tr *ngIf="profile!.adObjId">
+          <th>AD Object ID</th>
+          <td>{{ profile!.adObjId }}</td>
+        </tr>
+        <tr>
+          <th>Created On</th>
+          <td>{{ profile!.createdOn | date:'medium' }}</td>
+        </tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>
